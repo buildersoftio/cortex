@@ -61,7 +61,7 @@ Create the project from the FluentValidation sibling's csproj. Restrict targets 
 |---|---|---|---|---|---|---|
 | 1 | Implement Task 1 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
 | 2 | Implement Task 2 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
-| 3 | Implement Task 3 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | pending |
+| 3 | Implement Task 3 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
 | 4 | Implement Task 4 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | pending |
 | 5 | Final review | code-reviewer (cross-task) | read-only | diff file | findings at THRESHOLD 80 | pending |
 | 6 | Refute | 3 code-reviewers | read-only | Critical/Important findings | ≥2 of 3 CONFIRMED | pending |
@@ -114,17 +114,17 @@ Expected: exit 0; Failed: 0 on both TFMs; the endpoint tests are included.
 Commit: feat(mediator-aspnetcore): add command and query endpoint mapping (#268)
 
 ### Task 3: Add MapStreamQuery
-- [ ] Done
+- [x] Done
 Files: `src/Cortex.Mediator.AspNetCore/EndpointRouteBuilderExtensions.cs` (modify), `src/Cortex.Mediator.AspNetCore/PrefetchedAsyncEnumerable.cs` (create, internal), `src/Cortex.Tests/Mediator/Tests/AspNetCore/AspNetCoreStreamEndpointTests.cs` (create), `docs/plans/2026-12-05-mediator-aspnetcore-268.md` (modify)
 Depends on: Task 2
 Covers: none
 Interfaces: produces `MapStreamQuery<TQuery, TResult>(string pattern) where TQuery : IStreamQuery<TResult>`: GET, `[AsParameters]`, returns `RouteHandlerBuilder`.
-- [ ] Red: write tests:
+- [x] Red: write tests:
   - A stream of 3 items → 200 and the JSON array `[1,2,3]` in order.
   - An empty stream → `[]`.
   - A stream handler that throws ValidationException before the first yield → 400 ProblemDetails, not a 200 with a broken body.
   - The internal prefetch wrapper yields the first item exactly once and disposes the source enumerator. This is a unit test, made visible with `InternalsVisibleTo Cortex.Tests` in the csproj.
-- [ ] Green: implement the prefetch (call `MoveNextAsync` once inside the handler, then return a wrapper that replays the first item) and the endpoint.
+- [x] Green: implement the prefetch (call `MoveNextAsync` once inside the handler, then return a wrapper that replays the first item) and the endpoint.
 Run: `dotnet build Cortex.sln -c Release -v quiet -consoleLoggerParameters:ErrorsOnly;Summary && dotnet test src/Cortex.Tests/Cortex.Tests.csproj -c Release --no-build --filter "FullyQualifiedName~AspNetCore" -v minimal`
 Expected: exit 0; Failed: 0 on both TFMs.
 Commit: feat(mediator-aspnetcore): add streaming query endpoint mapping (#268)
@@ -154,3 +154,7 @@ Commit: docs(mediator-aspnetcore): document package and add README badge (#268)
 - 2026-12-05 Task 2: complete — red run failed to compile (CS1061: MapCommand/MapVoidCommand/MapQuery missing); green: build 0 Error(s), AspNetCore tests Failed: 0 on net11.0 and net8.0
 - 2026-12-05 Review: Task 2 code-reviewer APPROVE, SPEC: MET, 0 findings at 80; 1 POSSIBLE (empty body → 500) confirmed by the lead with a red run (4 failed: expected BadRequest, actual InternalServerError) and fixed
 - 2026-12-05 Ruling: command endpoints return an empty 400 (`TypedResults.BadRequest()`) when the body is empty or `null` — the library is nullable-oblivious, so ASP.NET Core treats `[FromBody] TCommand` as optional and `EmptyBodyBehavior.Disallow` cannot make it required; an empty 400 matches ASP.NET Core's own response for a missing required body — cost if wrong: clients see no ProblemDetails body for this case
+- 2026-12-05 Task 3: complete — red run failed to compile (CS1061 MapStreamQuery, CS0246 PrefetchedAsyncEnumerable); green: build 0 Error(s), AspNetCore tests Failed: 0, Passed: 25 on net11.0 and net8.0 (developer report; re-run by the lead in the commit command)
+- 2026-12-05 Review: Task 3 code-reviewer APPROVE, SPEC: MET, 0 findings at 80; 2 minor points parked
+- 2026-12-05 Parked: P2 Minor src/Cortex.Mediator.AspNetCore/PrefetchedAsyncEnumerable.cs:51 — with an empty prefetch the wrapper calls `MoveNextAsync` again on a source that already returned false; C# async iterators tolerate it, a hand-written enumerator might not
+- 2026-12-05 Parked: P3 Minor src/Cortex.Mediator.AspNetCore/EndpointRouteBuilderExtensions.cs:159 — if an endpoint filter replaces the result, the prefetched enumerator is never enumerated or disposed until garbage collection
