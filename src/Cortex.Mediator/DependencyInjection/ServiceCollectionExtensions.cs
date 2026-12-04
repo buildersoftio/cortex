@@ -4,7 +4,6 @@ using Cortex.Mediator.Notifications;
 using Cortex.Mediator.Processors;
 using Cortex.Mediator.Queries;
 using Cortex.Mediator.Streaming;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using System;
