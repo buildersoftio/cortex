@@ -1,5 +1,5 @@
 # Plan: Trim Cortex.Mediator package dependencies (#271)
-Status: in-progress
+Status: done
 Date: 2026-12-04 · Agent: lead-developer · Size: medium · Base: v3.2/release@3c3d07c4 · Branch: v3/feature/271
 Approved: 2026-12-04 via info.request; test-project and smoke-app reference extensions approved 2026-12-05 via info.request
 Consent: solo
@@ -85,3 +85,7 @@ Commit: feat(mediator): trim package dependencies (#271)
 - 2026-12-05 Task 1: complete — Release solution build succeeded with 0 Error(s), 103 Warning(s); net11.0 Mediator filter passed 441/441, 0 skipped; packed dependency check passed all seven groups. Final verify-and-commit repeats these checks plus the smoke run.
 - 2026-12-05 Ruling: commit the inspected index without a pathspec after applying a one-hunk cached patch — a pathspec commit would include the user's unstaged target-framework hunk; staged diff contains only the new DI reference, and the unstaged diff contains only the original target change.
 - 2026-12-05 Review: preliminary correctness, spec, tests/silent-failure, simplification and security checks found no remaining defect. The optional eng-review-checks reference tool is unavailable because the Docker sandbox is disabled; the role's own review checklist is used instead.
+- 2026-12-05 Review: final committed branch review against v3.2/release — 0 findings, 0 confirmed, 0 fixed, 0 parked. Correctness: all seven library TFMs compile and package groups match the required dependency sets. Spec: every issue item and both approved consumer-reference extensions are present, with caching APIs and versions unchanged. Tests/silent failures: 441 Mediator tests execute with 0 failed and 0 skipped, the package checker failed before the metadata fix and validates exactly seven groups, and the smoke app passes 10 checks. Simplification: only dependency metadata, the unused import and package verification tooling changed. Security: no new trust boundary or credentials. Completeness: six committed files match the approved scope; the test-project target-framework hunk remains uncommitted.
+- 2026-12-05 Task 1: committed as 12c24bd (feat(mediator): trim package dependencies (#271)); verify-and-commit passed with solution build 0 Error(s), 48 Warning(s), 441/441 Mediator tests, PACKAGE DEPENDENCIES OK (7 target groups), and SMOKE OK: 10 checks passed through GeneratedMediator.
+- 2026-12-05 Ruling: runtime/library changes are direct configuration and unused-import cleanup; package-level regression evidence is red then green. The only consumers that construct the DI container now reference its implementation explicitly.
+- 2026-12-05 Not covered: the net8.0 xUnit target and the unfiltered non-Mediator suite were not run; the net8.0 generated-mediator smoke executable was run. No independent-agent review was requested or used. No release, publish or merge is performed; PR creation follows the user's Git choice.
