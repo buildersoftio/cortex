@@ -62,7 +62,7 @@ Create the project from the FluentValidation sibling's csproj. Restrict targets 
 | 1 | Implement Task 1 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
 | 2 | Implement Task 2 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
 | 3 | Implement Task 3 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
-| 4 | Implement Task 4 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | pending |
+| 4 | Implement Task 4 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
 | 5 | Final review | code-reviewer (cross-task) | read-only | diff file | findings at THRESHOLD 80 | pending |
 | 6 | Refute | 3 code-reviewers | read-only | Critical/Important findings | ≥2 of 3 CONFIRMED | pending |
 | 7 | Critic | code-reviewer (completeness) | read-only | request, Goal, Verification, commits | COMPLETE | pending |
@@ -130,14 +130,14 @@ Expected: exit 0; Failed: 0 on both TFMs.
 Commit: feat(mediator-aspnetcore): add streaming query endpoint mapping (#268)
 
 ### Task 4: Document the package and verify the pack
-- [ ] Done
+- [x] Done
 Files: `src/Cortex.Mediator.AspNetCore/README.md` (modify), `README.md` (modify: Project Structure entry and badge after line 142), `docs/plans/2026-12-05-mediator-aspnetcore-268.md` (modify)
 Depends on: Task 3
 Covers: none
 Interfaces: none
-- [ ] Write the package README: install, `AddCortexMediatorAspNetCore` with `Map<T>`, `app.UseExceptionHandler()`, the four helpers with their status codes, the note that commands are body-bound, and the note that Result mapping is pending.
-- [ ] Add the root README entry `Cortex.Mediator.AspNetCore` with its NuGet badge in the Mediator group.
-- [ ] Inspect the produced nupkg with PowerShell `System.IO.Compression.ZipFile`. It must list README.md, license.md and cortex.png, and the nuspec must have dependency groups for net8.0, net9.0, net10.0 and net11.0, each depending on Cortex.Mediator.
+- [x] Write the package README: install, `AddCortexMediatorAspNetCore` with `Map<T>`, `app.UseExceptionHandler()`, the four helpers with their status codes, the note that commands are body-bound, and the note that Result mapping is pending.
+- [x] Add the root README entry `Cortex.Mediator.AspNetCore` with its NuGet badge in the Mediator group.
+- [x] Inspect the produced nupkg with PowerShell `System.IO.Compression.ZipFile`. It must list README.md, license.md and cortex.png, and the nuspec must have dependency groups for net8.0, net9.0, net10.0 and net11.0, each depending on Cortex.Mediator.
 Run: `dotnet build Cortex.sln -c Release -v quiet -consoleLoggerParameters:ErrorsOnly;Summary && dotnet test src/Cortex.Tests/Cortex.Tests.csproj -c Release --no-build --filter "FullyQualifiedName~Mediator" -v minimal && powershell -NoProfile -Command "<nupkg content check>"`
 Expected: exit 0; Failed: 0 for the Mediator filter on both TFMs; the check prints the 3 files and 4 groups.
 Commit: docs(mediator-aspnetcore): document package and add README badge (#268)
@@ -158,3 +158,4 @@ Commit: docs(mediator-aspnetcore): document package and add README badge (#268)
 - 2026-12-05 Review: Task 3 code-reviewer APPROVE, SPEC: MET, 0 findings at 80; 2 minor points parked
 - 2026-12-05 Parked: P2 Minor src/Cortex.Mediator.AspNetCore/PrefetchedAsyncEnumerable.cs:51 — with an empty prefetch the wrapper calls `MoveNextAsync` again on a source that already returned false; C# async iterators tolerate it, a hand-written enumerator might not
 - 2026-12-05 Parked: P3 Minor src/Cortex.Mediator.AspNetCore/EndpointRouteBuilderExtensions.cs:159 — if an endpoint filter replaces the result, the prefetched enumerator is never enumerated or disposed until garbage collection
+- 2026-12-05 Task 4: complete — direct: docs only, no test covers README text; code-reviewer APPROVE, SPEC: MET, 0 findings at 80; verified by the Verification chain in the Task 4 commit command
