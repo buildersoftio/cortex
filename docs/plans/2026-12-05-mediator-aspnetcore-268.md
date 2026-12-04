@@ -60,7 +60,7 @@ Create the project from the FluentValidation sibling's csproj. Restrict targets 
 | Wave | Phase | Agents | Access | Briefs | Gate | Status |
 |---|---|---|---|---|---|---|
 | 1 | Implement Task 1 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
-| 2 | Implement Task 2 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | pending |
+| 2 | Implement Task 2 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
 | 3 | Implement Task 3 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | pending |
 | 4 | Implement Task 4 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | pending |
 | 5 | Final review | code-reviewer (cross-task) | read-only | diff file | findings at THRESHOLD 80 | pending |
@@ -91,7 +91,7 @@ Expected: exit 0; build 0 Error(s); test summary Failed: 0 for net11.0 and net8.
 Commit: feat(mediator-aspnetcore): add package with ProblemDetails exception handler (#268)
 
 ### Task 2: Add MapCommand, MapVoidCommand and MapQuery
-- [ ] Done
+- [x] Done
 Files: `src/Cortex.Mediator.AspNetCore/EndpointRouteBuilderExtensions.cs` (create), `src/Cortex.Tests/Mediator/Tests/AspNetCore/AspNetCoreEndpointTests.cs` (create), `docs/plans/2026-12-05-mediator-aspnetcore-268.md` (modify)
 Depends on: Task 1
 Covers: none
@@ -101,14 +101,14 @@ Interfaces: produces these extensions on `IEndpointRouteBuilder endpoints`, each
 - `MapVoidCommand<TCommand>(string pattern) where TCommand : ICommand` (POST, `NoContent`)
 - `MapQuery<TQuery, TResult>(string pattern) where TQuery : IQuery<TResult>` (GET, `[AsParameters]`, `Ok<TResult>`)
 Every helper passes `HttpContext.RequestAborted` to the mediator.
-- [ ] Red: write tests with real handlers registered through `AddCortexMediator(new[] { typeof(AspNetCoreEndpointTests) })`, in a nested public namespace so handler scanning stays local:
+- [x] Red: write tests with real handlers registered through `AddCortexMediator(new[] { typeof(AspNetCoreEndpointTests) })`, in a nested public namespace so handler scanning stays local:
   - POST command → 200 and the JSON result.
   - The location overload → 201, `Location: /orders/<id>`, and the JSON result.
   - The void command → 204, and the handler observed the body value.
   - GET `/orders/{id}?includeLines=true` → 200, with route and query values bound into the query record.
   - A handler throwing ValidationException → 400 ProblemDetails.
   - `.WithName("x")` metadata appears on the endpoint (proves the RouteHandlerBuilder is returned).
-- [ ] Green: implement the extensions with typed results.
+- [x] Green: implement the extensions with typed results.
 Run: `dotnet build Cortex.sln -c Release -v quiet -consoleLoggerParameters:ErrorsOnly;Summary && dotnet test src/Cortex.Tests/Cortex.Tests.csproj -c Release --no-build --filter "FullyQualifiedName~AspNetCore" -v minimal`
 Expected: exit 0; Failed: 0 on both TFMs; the endpoint tests are included.
 Commit: feat(mediator-aspnetcore): add command and query endpoint mapping (#268)
@@ -151,3 +151,6 @@ Commit: docs(mediator-aspnetcore): document package and add README badge (#268)
 - 2026-12-05 Task 1: complete — red run failed to compile (CS0234/CS0246: package not yet created); green: build 0 Error(s), AspNetCore tests Failed: 0, Passed: 7 on net11.0 and net8.0
 - 2026-12-05 Review: Task 1 code-reviewer APPROVE, SPEC: MET; 1 Minor finding (project nested under a new `src` solution folder) fixed by the lead: nested under the `Mediator` folder
 - 2026-12-05 Parked: P1 Minor src/Cortex.Mediator.AspNetCore/CortexMediatorExceptionHandler.cs:61-63 — the status is set before `TryWriteAsync`; when no ProblemDetails writer accepts the request (an Accept header without JSON), the handler returns false with the mapped status already set
+- 2026-12-05 Task 2: complete — red run failed to compile (CS1061: MapCommand/MapVoidCommand/MapQuery missing); green: build 0 Error(s), AspNetCore tests Failed: 0 on net11.0 and net8.0
+- 2026-12-05 Review: Task 2 code-reviewer APPROVE, SPEC: MET, 0 findings at 80; 1 POSSIBLE (empty body → 500) confirmed by the lead with a red run (4 failed: expected BadRequest, actual InternalServerError) and fixed
+- 2026-12-05 Ruling: command endpoints return an empty 400 (`TypedResults.BadRequest()`) when the body is empty or `null` — the library is nullable-oblivious, so ASP.NET Core treats `[FromBody] TCommand` as optional and `EmptyBodyBehavior.Disallow` cannot make it required; an empty 400 matches ASP.NET Core's own response for a missing required body — cost if wrong: clients see no ProblemDetails body for this case
