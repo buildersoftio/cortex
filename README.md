@@ -141,6 +141,9 @@
 - **Cortex.Mediator.Scheduling:** deferred and scheduled command execution for Cortex.Mediator, with a hosted processor, an in-memory store and a database-table store for SQL Server, PostgreSQL and SQLite.
 [![NuGet Version](https://img.shields.io/nuget/v/Cortex.Mediator.Scheduling?label=Cortex.Mediator.Scheduling)](https://www.nuget.org/packages/Cortex.Mediator.Scheduling)
 
+- **Cortex.Mediator.AspNetCore:** ASP.NET Core integration for Cortex.Mediator: Minimal API endpoint mapping for commands, queries and streams, and ProblemDetails responses for validation errors and mapped exceptions.
+[![NuGet Version](https://img.shields.io/nuget/v/Cortex.Mediator.AspNetCore?label=Cortex.Mediator.AspNetCore)](https://www.nuget.org/packages/Cortex.Mediator.AspNetCore)
+
 - **Cortex.Vectors:** is a High‑performance vector types—Dense, Sparse, and Bit—for AI.
 [![NuGet Version](https://img.shields.io/nuget/v/Cortex.Vectors?label=Cortex.Vectors)](https://www.nuget.org/packages/Cortex.Vectors)
 
