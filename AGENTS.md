@@ -4,7 +4,7 @@ Cortex Data Framework is a set of .NET libraries published to NuGet by Builderso
 
 ## Toolchain
 - The .NET 11 SDK is required, because projects target `net11.0` (CI uses `11.0.x`). There is no `global.json`.
-- Running the whole test suite needs the .NET 8 and .NET 11 runtimes, because `Cortex.Tests` targets `net11.0;net8.0`.
+- Running the whole test suite needs the .NET 8 and .NET 11 runtimes, plus the ASP.NET Core 8 and 11 runtimes, because `Cortex.Tests` targets `net11.0;net8.0` and references `Microsoft.AspNetCore.App` for the `Cortex.Mediator.AspNetCore` tests.
 
 ## Commands (run from the repo root)
 ```
@@ -19,7 +19,7 @@ dotnet run --project tools/Cortex.Mediator.SourceGenerator.Smoke   # source-gene
 - `Directory.Build.props` turns on `NuGetAudit` with `NuGetAuditMode=all`, so restore warns about vulnerable transitive packages too.
 
 ## Layout
-- `Cortex.sln` contains 35 projects: one per package under `src/Cortex.*`, plus `src/Cortex.Tests`.
+- `Cortex.sln` contains 36 projects: one per package under `src/Cortex.*`, plus `src/Cortex.Tests`.
 - Files to open first:
   - `src/Cortex.Streams/StreamBuilder.cs`, `Stream.cs` and `Operators/`: the pipeline API and operators.
   - `src/Cortex.States/Abstractions/` and `InMemoryStateStore.cs`
