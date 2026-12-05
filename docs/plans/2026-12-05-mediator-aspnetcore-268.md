@@ -1,5 +1,5 @@
 # Plan: Cortex.Mediator.AspNetCore endpoints and ProblemDetails (#268)
-Status: in-progress
+Status: done
 Date: 2026-12-05 · Agent: lead-developer · Size: large · Base: v3.2/release@cbe7fbb · Branch: v3/feature/268
 Approved: 2026-12-05 via info.request
 Consent: Team per task (2026-12-05)
@@ -63,9 +63,9 @@ Create the project from the FluentValidation sibling's csproj. Restrict targets 
 | 2 | Implement Task 2 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
 | 3 | Implement Task 3 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
 | 4 | Implement Task 4 | developer + code-reviewer | write / read-only | impl, rev (dependsOn) | APPROVE + SPEC: MET; lead verify-and-commit | done |
-| 5 | Final review | code-reviewer (cross-task) | read-only | diff file | findings at THRESHOLD 80 | pending |
-| 6 | Refute | 3 code-reviewers | read-only | Critical/Important findings | ≥2 of 3 CONFIRMED | pending |
-| 7 | Critic | code-reviewer (completeness) | read-only | request, Goal, Verification, commits | COMPLETE | pending |
+| 5 | Final review | code-reviewer (cross-task) + security-reviewer | read-only | diff file | findings at THRESHOLD 80 | done |
+| 6 | Refute | 3 code-reviewers | read-only | Critical/Important findings | ≥2 of 3 CONFIRMED | skipped: 0 Critical or Important findings |
+| 7 | Critic | code-reviewer (completeness) | read-only | request, Goal, Verification, commits | COMPLETE | done |
 
 ## Tasks
 ### Task 1: Scaffold the package with registration and the exception handler
@@ -159,3 +159,8 @@ Commit: docs(mediator-aspnetcore): document package and add README badge (#268)
 - 2026-12-05 Parked: P2 Minor src/Cortex.Mediator.AspNetCore/PrefetchedAsyncEnumerable.cs:51 — with an empty prefetch the wrapper calls `MoveNextAsync` again on a source that already returned false; C# async iterators tolerate it, a hand-written enumerator might not
 - 2026-12-05 Parked: P3 Minor src/Cortex.Mediator.AspNetCore/EndpointRouteBuilderExtensions.cs:159 — if an endpoint filter replaces the result, the prefetched enumerator is never enumerated or disposed until garbage collection
 - 2026-12-05 Task 4: complete — direct: docs only, no test covers README text; code-reviewer APPROVE, SPEC: MET, 0 findings at 80; verified by the Verification chain in the Task 4 commit command
+- 2026-12-05 Review: final cross-task code-reviewer APPROVE, SPEC: MET, 3 Minor findings, 0 Critical or Important; security-reviewer CLEAN (nothing at 8/10 or higher); critic COMPLETE; refute wave not needed; 0 confirmed, 0 fixed, 3 parked
+- 2026-12-05 Ruling: README gains `using Microsoft.AspNetCore.Mvc;` in the factory-mapping sample and an over-posting note (security reviewer's hardening advice) — docs only, committed with the final plan edit — cost if wrong: none beyond wording
+- 2026-12-05 Parked: F1 Minor AGENTS.md:7,22 — AGENTS.md still says 35 projects (now 36) and does not list the ASP.NET Core 8 and 11 runtimes that `Cortex.Tests` now needs; AGENTS.md changes need the user's approval
+- 2026-12-05 Parked: F2 Minor src/Cortex.Tests/Mediator/Tests/AspNetCore/AspNetCoreEndpointTests.cs — no test proves `RequestAborted` reaches the mediator
+- 2026-12-05 Parked: F3 Minor src/Cortex.Tests/Mediator/Tests/AspNetCore/AspNetCoreExceptionHandlerTests.cs — "unmapped exceptions are not handled" is checked only through the 500 status, not `TryHandleAsync` returning false

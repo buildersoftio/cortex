@@ -74,6 +74,7 @@ The request's `RequestAborted` token is passed to the mediator.
 ### Command binding
 
 - Commands are read from the JSON body only. Route values are not merged into the command. If a command needs a route id, map a custom endpoint with `app.MapPost(...)` and call `IMediator` yourself.
+- Every settable property of the command (and of a query, through `[AsParameters]`) can be set by the caller. Keep server-owned values such as the current user or tenant out of the request type and add them in the handler.
 - An empty body or the JSON literal `null` gives `400 Bad Request` and the mediator is not called.
 
 ### Streaming
@@ -98,6 +99,8 @@ Endpoints do not catch exceptions. They flow to `CortexMediatorExceptionHandler`
 When several registered types match, the most specific one wins: the handler walks up the base types of the thrown exception. The built-in handling of `ValidationException` and cancellation always runs first.
 
 ```csharp
+using Microsoft.AspNetCore.Mvc; // ProblemDetails
+
 builder.Services.AddCortexMediatorAspNetCore(o => o
     .Map<NotFoundException>(StatusCodes.Status404NotFound)
     .Map<ConflictException>(ex => new ProblemDetails
